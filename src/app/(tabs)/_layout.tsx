@@ -1,6 +1,6 @@
 import { AppIcon } from '@/components/AppIcon/AppIcon';
 import { Tabs } from 'expo-router';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type TabLabelProps = {
   focused: boolean;
@@ -8,7 +8,7 @@ type TabLabelProps = {
 
 function makeTabLabel(title: string) {
   return ({ focused }: TabLabelProps) => focused
-    ? <Text style={styles.tabBarLabel}>{title}</Text>
+    ? <View style={{ paddingRight: 10 }}><Text style={styles.tabBarLabel}>{title}</Text></View>
     : null
 }
 
@@ -20,6 +20,9 @@ export default function _layout() {
       tabBarActiveTintColor: '#151312',
       tabBarInactiveTintColor: '#A8B5DB',
       tabBarActiveBackgroundColor: 'transparent',
+      sceneStyle: {
+        backgroundColor: '#030014',
+      },
       tabBarButton: (props) => (
         <Pressable
           {...props}
@@ -37,20 +40,22 @@ export default function _layout() {
         overflow: 'hidden',
       },
       tabBarStyle: {
-        paddingBottom: 0,
+        position: 'absolute',
         marginHorizontal: 20,
-        marginBottom: 20,
+        bottom: 20,
+        height: 55,
+        paddingBottom: 0,
         borderRadius: 70,
-        maxHeight: 55,
         backgroundColor: '#0F0D23',
-        overflow: 'hidden'
+        overflow: 'hidden',
+        borderTopWidth: 0,
       },
       tabBarLabelStyle: {
         fontSize: 14
       }
     }}>
       <Tabs.Screen name='index' options={{
-        title: 'Home',
+        title: 'HomeHomeHome',
         headerShown: false,
         tabBarAccessibilityLabel: 'Home',
         tabBarLabel: makeTabLabel('Home'),
