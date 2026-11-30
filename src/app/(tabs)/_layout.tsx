@@ -7,9 +7,11 @@ type TabLabelProps = {
 }
 
 function makeTabLabel(title: string) {
-  return ({ focused }: TabLabelProps) => focused
-    ? <View style={{ paddingRight: 10 }}><Text style={styles.tabBarLabel}>{title}</Text></View>
-    : null
+  return function TabLabel({ focused }: TabLabelProps) {
+    return focused
+      ? <View style={{ paddingRight: 10 }}><Text style={styles.tabBarLabel}>{title}</Text></View>
+      : null
+  }
 }
 
 export default function _layout() {
