@@ -3,18 +3,21 @@ import { Image, TextInput, View } from 'react-native'
 
 type PropsType = {
   placeholder: string
+  value?: string
+  onChangeText?: (text: string) => void
   onPress: () => void
 }
 
-export default function SearchBar({ placeholder, onPress }: PropsType) {
+export default function SearchBar({ placeholder, value, onChangeText, onPress }: PropsType) {
   return (
     <View className='flex-row items-center bg-dark-200 rounded-full px-5 py-4'>
       <Image source={icons.search} className='size-5' resizeMode='contain' tintColor="ab8bff" />
       <TextInput
         onPress={() => onPress()}
         placeholder={placeholder}
-        value=''
-        onChangeText={() => { }}
+        value={value}
+        clearButtonMode='unless-editing'
+        onChangeText={onChangeText}
         placeholderTextColor="#a8b5db"
         className='flex-1 ml-2 text-white' />
     </View>
