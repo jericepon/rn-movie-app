@@ -3,6 +3,7 @@ import SearchBar from '@/components/SearchBar'
 import { icons } from '@/constrants/icons'
 import { images } from '@/constrants/images'
 import { fetchMovies } from '@/services/api'
+import { updateSearchCount } from '@/services/appwrite'
 import { useFetch } from '@/services/useFetch'
 import { useIsFocused, useRouter } from 'expo-router'
 import { useCallback, useEffect, useState } from 'react'
@@ -25,11 +26,15 @@ export default function Index() {
       if (searchQuery.trim())
       {
         refetch()
+
+        if(movies?.length > 0 && movies[0]) {
+         updateSearchCount(searchQuery, movies[0])
+        }
       }
     }, 500)
 
     return () => clearTimeout(delayDebounceFn)
-  }, [searchQuery, refetch])
+  }, [searchQuery, movies, refetch])
 
   return (
     <SharedTransitionBoundary isActive={isFocused}>
