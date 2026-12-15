@@ -25,6 +25,7 @@ export async function updateSearchCount(query: string, movie: Movie) {
     {
       const existingMovie = result.rows[0];
 
+      // create a new document in Appwrite database -> 1
       await database.updateRow(DATABASE_ID || '', COLLECTION_ID || '', existingMovie.$id, {
         count: existingMovie.count + 1
       })
@@ -48,6 +49,4 @@ export async function updateSearchCount(query: string, movie: Movie) {
     console.error('Error updating search count:', error);
     throw error;
   }
-  // you are here: https://youtu.be/BTfcnxXevm0?list=PLRWUshflrl90&t=8591
-  // create a new document in Appwrite database -> 1
 }
